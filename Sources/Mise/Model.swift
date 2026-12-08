@@ -68,7 +68,6 @@ enum DeviceKind: String, Codable, CaseIterable, Identifiable {
     case screenOnly
     var id: String { rawValue }
 
-    var isPrint: Bool { [.businessCard, .poster, .book, .paper].contains(self) }
 }
 
 /// One device (or print item) on the canvas.
@@ -155,8 +154,6 @@ struct Project: Codable, Equatable {
     var light: Light?
     /// PNG/JPEG data of the images, by identifier.
     var assets: [String: Data] = [:]
-
-    var canvasSize: CGSize { CGSize(width: width, height: height) }
 
     mutating func sanitize() {
         width = min(max(width, 64), Self.maxSide)

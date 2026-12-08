@@ -20,13 +20,6 @@ struct Finish: Identifiable, Equatable {
         return [shade(edge.0, 0.7), shade(edge.1, 1.0), shade(edge.2, 0.85)]
     }
 
-    /// The device's side, seen when it is turned in 3D: a darker shade of the edge.
-    var sideColor: CGColor {
-        let base = ["paper", "kraft"].contains(id) ? surface : edge.2
-        let k = ["paper", "kraft"].contains(id) ? 0.82 : 0.62
-        return CGColor(srgbRed: base.r * k, green: base.g * k, blue: base.b * k, alpha: 1)
-    }
-
     private static func f(_ id: String, _ title: String, _ e1: String, _ e2: String, _ e3: String, _ s: String) -> Finish {
         Finish(id: id, title: title, edge: (RGBA(hex: e1)!, RGBA(hex: e2)!, RGBA(hex: e3)!), surface: RGBA(hex: s)!)
     }

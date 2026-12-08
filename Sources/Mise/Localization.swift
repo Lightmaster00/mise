@@ -54,7 +54,6 @@ enum S {
     static var captureWebsiteEllipsis: String { tr("Capture a Website…", "Capturer un site web…", "Capturar un sitio web…", "Website aufnehmen …", "Web サイトをキャプチャ…") }
     static var copyImage: String { tr("Copy Image", "Copier l'image", "Copiar imagen", "Bild kopieren", "画像をコピー") }
     static var pasteDesign: String { tr("Paste Design", "Coller un design", "Pegar diseño", "Design einsetzen", "デザインをペースト") }
-    static var paste: String { tr("Paste", "Coller", "Pegar", "Einsetzen", "ペースト") }
     static var website: String { tr("Website…", "Site web…", "Sitio web…", "Website …", "Web サイト…") }
     static var export: String { tr("Export", "Exporter", "Exportar", "Exportieren", "書き出す") }
     static var exportEllipsis: String { tr("Export…", "Exporter…", "Exportar…", "Exportieren …", "書き出す…") }
@@ -82,7 +81,6 @@ enum S {
     static var shadow: String { tr("Shadow", "Ombre", "Sombra", "Schatten", "影") }
     static var reflection: String { tr("Reflection", "Reflet", "Reflejo", "Spiegelung", "反射") }
     static var reflectionHelp: String { tr("For a device facing you, without rotation.", "Pour un appareil de face, sans rotation.", "Para un dispositivo de frente, sin rotación.", "Für ein Gerät von vorne, ohne Drehung.", "正面向きで回転していないデバイス用。") }
-    static var resetAngles: String { tr("Face Forward", "Remettre de face", "Poner de frente", "Frontal ausrichten", "正面に戻す") }
     static var bringToFront: String { tr("Bring to Front", "Mettre au premier plan", "Traer al frente", "Nach vorne", "最前面へ") }
     static var sendToBack: String { tr("Send to Back", "Mettre à l'arrière-plan", "Enviar al fondo", "Nach hinten", "最背面へ") }
     static var background: String { tr("Background", "Fond", "Fondo", "Hintergrund", "背景") }
