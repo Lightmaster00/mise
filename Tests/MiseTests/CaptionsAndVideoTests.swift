@@ -93,7 +93,8 @@ final class CaptionsAndVideoTests: XCTestCase {
         let asset = AVURLAsset(url: url)
         let duration = try await asset.load(.duration).seconds
         XCTAssertEqual(duration, Turntable.seconds, accuracy: 0.1)
-        let track = try await XCTUnwrap(asset.loadTracks(withMediaType: .video).first)
+        let tracks = try await asset.loadTracks(withMediaType: .video)
+        let track = try XCTUnwrap(tracks.first)
         let size = try await track.load(.naturalSize)
         XCTAssertEqual(size, CGSize(width: 320, height: 240))
     }
