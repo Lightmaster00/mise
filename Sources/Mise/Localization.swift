@@ -59,9 +59,6 @@ enum S {
     static var addText: String { tr("Add Text", "Ajouter un texte", "Añadir texto", "Text hinzufügen", "テキストを追加") }
     static var textDefault: String { tr("Your headline", "Votre titre", "Tu titular", "Deine Überschrift", "見出し") }
     static var textPlaceholder: String { tr("Text", "Texte", "Texto", "Text", "テキスト") }
-    static var color: String { tr("Color", "Couleur", "Color", "Farbe", "色") }
-    static var horizontal: String { tr("Horizontal", "Horizontal", "Horizontal", "Horizontal", "横位置") }
-    static var vertical: String { tr("Vertical", "Vertical", "Vertical", "Vertikal", "縦位置") }
     static var fontSans: String { tr("Sans", "Sans", "Sans", "Sans", "ゴシック") }
     static var fontRounded: String { tr("Rounded", "Arrondie", "Redondeada", "Abgerundet", "丸ゴシック") }
     static var fontSerif: String { tr("Serif", "Serif", "Serif", "Serif", "明朝") }
