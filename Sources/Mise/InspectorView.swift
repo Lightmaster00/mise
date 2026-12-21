@@ -64,6 +64,7 @@ struct InspectorView: View {
                     }
                 case .scene:
                     backgroundSection
+                    textSection
                     lightSection
                     canvasSection
                 case .export:
@@ -403,6 +404,77 @@ struct InspectorView: View {
         }
     }
 
+    // MARK: Text
+
+    private var captions: [Caption] { store.project.captions ?? [] }
+
+    private func editCaption(_ id: UUID, _ change: @escaping (inout Caption) -> Void) {
+        store.edit { p in
+            guard var list = p.captions, let i = list.firstIndex(where: { $0.id == id }) else { return }
+            change(&list[i])
+            list[i].sanitize()
+            p.captions = list
+        }
+    }
+
+    private var textSection: some View {
+        Section(S.text) {
+            ForEach(captions) { caption in
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack {
+                        TextField(S.textPlaceholder, text: Binding(get: { caption.text }, set: { v in editCaption(caption.id) { $0.text = v } }),
+                                  axis: .vertical)
+                            .textFieldStyle(.roundedBorder)
+                            .lineLimit(1...4)
+                        Button {
+                            store.edit { p in
+                                p.captions?.removeAll { c in c.id == caption.id }
+                                if p.captions?.isEmpty == true { p.captions = nil }
+                            }
+                        } label: {
+                            Image(systemName: "trash")
+                        }
+                        .buttonStyle(.borderless)
+                        .help(S.delete)
+                    }
+                    HStack {
+                        Picker("", selection: Binding(get: { caption.style }, set: { v in editCaption(caption.id) { $0.style = v } })) {
+                            ForEach(Caption.Style.allCases) { Text($0.title).tag($0) }
+                        }
+                        .labelsHidden()
+                        Picker("", selection: Binding(get: { caption.weight }, set: { v in editCaption(caption.id) { $0.weight = v } })) {
+                            ForEach(Caption.Weight.allCases) { Text($0.title).tag($0) }
+                        }
+                        .labelsHidden()
+                        Picker("", selection: Binding(get: { caption.align }, set: { v in editCaption(caption.id) { $0.align = v } })) {
+                            ForEach(Caption.Align.allCases) { Image(systemName: $0.symbol).tag($0) }
+                        }
+                        .labelsHidden()
+                        .pickerStyle(.segmented)
+                        .fixedSize()
+                    }
+                    colorRow(S.color, caption.color) { c in editCaption(caption.id) { $0.color = c } }
+                    slider(S.size, caption.size, 0.015...0.2) { v in editCaption(caption.id) { $0.size = v } }
+                    slider(S.horizontal, caption.x, 0...1) { v in editCaption(caption.id) { $0.x = v } }
+                    slider(S.vertical, caption.y, 0...1) { v in editCaption(caption.id) { $0.y = v } }
+                }
+                .padding(.vertical, 4)
+            }
+            Button {
+                store.edit { p in
+                    var list = p.captions ?? []
+                    guard list.count < Caption.maxCount else { return }
+                    // The first one at the top, the next ones at the bottom.
+                    list.append(Caption(text: S.textDefault, y: list.isEmpty ? 0.12 : 0.9))
+                    p.captions = list
+                }
+            } label: {
+                Label(S.addText, systemImage: "textformat")
+            }
+            .disabled(captions.count >= Caption.maxCount)
+        }
+    }
+
     private var canvasSection: some View {
         Section(S.canvas) {
             Picker(S.size, selection: Binding(get: {
@@ -452,6 +524,14 @@ struct InspectorView: View {
                     Label(S.copyImage, systemImage: "doc.on.doc").frame(maxWidth: .infinity)
                 }
                 .controlSize(.large)
+            }
+            Section {
+                Button { Turntable.export(store.project) } label: {
+                    Label(S.exportVideo, systemImage: "rotate.3d").frame(maxWidth: .infinity)
+                }
+                .controlSize(.large)
+                .disabled(!store.project.items.contains { $0.kind != .screenOnly })
+                Text(S.exportVideoHelp).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             Section {
                 Button(S.batchExport) { export.batch() }

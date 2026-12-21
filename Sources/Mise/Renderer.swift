@@ -59,6 +59,7 @@ final class Renderer: @unchecked Sendable {
         if let light = project.light, light.strength > 0.01 {
             drawLight(light, in: canvas, ctx: ctx)
         }
+        if let captions = project.captions { CaptionRenderer.draw(captions, canvas: canvas, ctx: ctx) }
         return ctx.makeImage()
     }
 

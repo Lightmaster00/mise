@@ -55,6 +55,23 @@ enum S {
     static var copyImage: String { tr("Copy Image", "Copier l'image", "Copiar imagen", "Bild kopieren", "画像をコピー") }
     static var pasteDesign: String { tr("Paste Design", "Coller un design", "Pegar diseño", "Design einsetzen", "デザインをペースト") }
     static var website: String { tr("Website…", "Site web…", "Sitio web…", "Website …", "Web サイト…") }
+    static var text: String { tr("Text", "Texte", "Texto", "Text", "テキスト") }
+    static var addText: String { tr("Add Text", "Ajouter un texte", "Añadir texto", "Text hinzufügen", "テキストを追加") }
+    static var textDefault: String { tr("Your headline", "Votre titre", "Tu titular", "Deine Überschrift", "見出し") }
+    static var textPlaceholder: String { tr("Text", "Texte", "Texto", "Text", "テキスト") }
+    static var color: String { tr("Color", "Couleur", "Color", "Farbe", "色") }
+    static var horizontal: String { tr("Horizontal", "Horizontal", "Horizontal", "Horizontal", "横位置") }
+    static var vertical: String { tr("Vertical", "Vertical", "Vertical", "Vertikal", "縦位置") }
+    static var fontSans: String { tr("Sans", "Sans", "Sans", "Sans", "ゴシック") }
+    static var fontRounded: String { tr("Rounded", "Arrondie", "Redondeada", "Abgerundet", "丸ゴシック") }
+    static var fontSerif: String { tr("Serif", "Serif", "Serif", "Serif", "明朝") }
+    static var weightRegular: String { tr("Regular", "Normal", "Normal", "Normal", "標準") }
+    static var weightSemibold: String { tr("Semibold", "Demi-gras", "Seminegrita", "Halbfett", "セミボールド") }
+    static var weightBold: String { tr("Bold", "Gras", "Negrita", "Fett", "ボールド") }
+    static var weightHeavy: String { tr("Heavy", "Extra-gras", "Extra negrita", "Extrafett", "ヘビー") }
+    static var exportVideo: String { tr("Export a Turning Video…", "Exporter une vidéo qui tourne…", "Exportar un vídeo giratorio…", "Drehendes Video exportieren …", "回転する動画を書き出す…") }
+    static var exportVideoHelp: String { tr("4 seconds, MP4: the devices turn slowly left and right, and the video loops.", "4 secondes, MP4 : les appareils tournent doucement à gauche et à droite, et la vidéo boucle.", "4 segundos, MP4: los dispositivos giran despacio y el vídeo se repite.", "4 Sekunden, MP4: Die Geräte drehen sich langsam hin und her, das Video läuft in Schleife.", "4 秒の MP4。デバイスがゆっくり左右に回り、ループします。") }
+    static var videoExporting: String { tr("Exporting the video…", "Export de la vidéo…", "Exportando el vídeo…", "Video wird exportiert …", "動画を書き出し中…") }
     static var export: String { tr("Export", "Exporter", "Exportar", "Exportieren", "書き出す") }
     static var exportEllipsis: String { tr("Export…", "Exporter…", "Exportar…", "Exportieren …", "書き出す…") }
     static var batchExport: String { tr("Export for Several Designs…", "Exporter pour plusieurs designs…", "Exportar para varios diseños…", "Für mehrere Designs exportieren …", "複数のデザインで書き出す…") }
