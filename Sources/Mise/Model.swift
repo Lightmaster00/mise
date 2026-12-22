@@ -154,12 +154,19 @@ struct Project: Codable, Equatable {
     var light: Light?
     /// PNG/JPEG data of the images, by identifier.
     var assets: [String: Data] = [:]
+    /// Text on the canvas, drawn above everything (absent in files made before captions).
+    var captions: [Caption]?
 
     mutating func sanitize() {
         width = min(max(width, 64), Self.maxSide)
         height = min(max(height, 64), Self.maxSide)
         if items.count > Self.maxItems { items = Array(items.prefix(Self.maxItems)) }
         for i in items.indices { items[i].sanitize() }
+        if var list = captions {
+            list = Array(list.prefix(Caption.maxCount))
+            for i in list.indices { list[i].sanitize() }
+            captions = list.isEmpty ? nil : list
+        }
         // Drop images nobody uses, and any oversized one.
         var used = Set(items.compactMap(\.screen))
         if case .image(let asset, _, _) = background { used.insert(asset) }

@@ -1,5 +1,12 @@
 # Changelog
 
+
+## Unreleased
+
+- New: **text on the canvas** (Scene › Text). Headlines and captions above your devices: font
+  (sans, rounded, serif), weight, alignment, color, size and position. Saved in the project.
+- New: **turning video** (Export). A 4-second MP4 where the devices turn slowly left and right and
+  the video loops, up to 1920 pixels wide.
 ## 1.3.1
 
 - Template thumbnails line up in an even grid.
